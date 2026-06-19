@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter AI Starter",
+  "@appTitle": {
+    "description": "Application title shown by the platform shell."
+  },
+  "homeTitle": "Agent-native Flutter",
+  "@homeTitle": {
+    "description": "Home screen heading."
+  },
+  "homeDescription": "A qualified base app where architecture rules, tests, and agent workflows are wired together.",
+  "@homeDescription": {
+    "description": "Home screen body copy."
+  },
+  "homeLoadButton": "Load proof feature",
+  "@homeLoadButton": {
+    "description": "Button label that loads the home proof feature."
+  },
+  "homeRetryButton": "Try again",
+  "@homeRetryButton": {
+    "description": "Button label for retrying a failed home load."
+  },
+  "homeLoading": "Loading the proof feature",
+  "@homeLoading": {
+    "description": "Accessible loading message."
+  },
+  "homeLoadedCount": "Loaded {count} architecture checks",
+  "@homeLoadedCount": {
+    "description": "Message shown after the proof feature loads.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeError": "The proof feature could not load.",
+  "@homeError": {
+    "description": "Generic home load error message."
+  }
+}

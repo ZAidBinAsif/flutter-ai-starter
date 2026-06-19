@@ -1,0 +1,41 @@
+---
+description: Design system tokens, components, and calm UX
+globs: ["lib/design_system/**/*.dart", "lib/features/**/presentation/**/*.dart"]
+alwaysApply: false
+---
+
+# Design system
+
+## Tokens (`lib/design_system/tokens/`)
+
+- `colors`, `typography`, `spacing`, `radii`, `sizes`, `durations`
+- Never raw hex, sizes, radii, or durations in features — always tokens
+- Icon sizes use token constants; min touch ≥48dp (Material) / ≥44pt (Cupertino) from `sizes.dart`
+
+## Components (`lib/design_system/components/`)
+
+- Reusable primitives only — no feature data shapes or network access
+- Use project prefix consistently (e.g. `AppButton`, `app_button.dart`)
+- Variants in separate `*_variant.dart` files when needed
+- Tappable: `Material` + `InkWell`; always `Semantics`
+
+## Imagery
+
+- No raw `Image.network` in features — use design-system image wrapper
+- Icons via project icon set — not raw `Icons.*`
+
+## Calm UX
+
+- No ALL CAPS body copy
+- Muted error colors — not alarming red for routine errors
+- Loading/empty copy: specific and helpful
+
+## Platform
+
+- Default Material 3 for both platforms
+- Cupertino only where iOS-native UX is materially better — not mixed on one screen
+
+## Coverage
+
+- Every design-system component: widget test + golden (light + dark)
+- Use `flutter-component` skill when adding new components

@@ -1,0 +1,47 @@
+---
+description: Security and privacy — secrets, RLS, PII, tokens
+globs: ["lib/**/*.dart", "supabase/**/*", "android/**/*", "ios/**/*", ".github/workflows/**/*"]
+alwaysApply: false
+---
+
+# Security & privacy
+
+## Secrets
+
+- Never in source — use `env/*.json.example` as templates only
+- Load via `--dart-define-from-file=env/<flavor>.json` → `core/config/env.dart`
+- Service role keys only in Edge Functions, never in client bundle
+
+## Tokens
+
+- `flutter_secure_storage` for auth tokens
+- Never in `SharedPreferences`
+- Clear on sign-out
+
+## PII
+
+- User content, AI I/O, uploads: never in logs or analytics properties
+- Crashlytics keys/logs scrubbed of PII
+- Analytics: event names + non-PII properties only
+
+## RLS (Supabase)
+
+- RLS enabled in same migration as table creation
+- Explicit policies tied to `auth.uid()`
+- pgTAP tests: owner CRUD, other users denied, anon denied
+
+## Uploads
+
+- Strip EXIF before write; private buckets; signed URLs with short TTL
+
+## Account deletion
+
+- In-app flow where store policy requires it
+- Cascade delete owned rows and storage objects
+
+## Logging
+
+- Single API: `core/logging/` — no `print`
+- Never log tokens, emails, user content, or AI raw I/O
+
+Use `doubt-review` skill for auth, payments, migrations, and irreversible changes.

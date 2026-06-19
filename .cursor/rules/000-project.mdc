@@ -1,0 +1,18 @@
+---
+description: Project identity and agent routing
+alwaysApply: true
+---
+
+# Flutter AI Starter
+
+Read `AGENTS.md` first. It is the canonical cross-tool router for stack, verification, skills, and deeper guides.
+
+Use one primary skill from `.cursor/skills/` when the task matches. Do not load every skill at startup.
+
+Before calling work done, run:
+
+```bash
+dart run tool/verify.dart
+```
+
+Do not add rules or skills without asking the user.

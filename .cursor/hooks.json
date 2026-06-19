@@ -1,0 +1,9 @@
+{
+  "hooks": [
+    {
+      "event": "stop",
+      "command": "bash .cursor/scripts/check-tests.sh",
+      "description": "Run project verification after agent stops"
+    }
+  ]
+}

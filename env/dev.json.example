@@ -1,0 +1,4 @@
+{
+  "APP_FLAVOR": "dev",
+  "ENABLE_SUPABASE": false
+}

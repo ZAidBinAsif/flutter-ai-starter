@@ -1,0 +1,45 @@
+---
+description: Accessibility and localization standards
+globs: ["lib/**/*.dart", "lib/l10n/**/*.arb"]
+alwaysApply: false
+---
+
+# Accessibility (WCAG AA baseline)
+
+## Type & touch
+
+- Minimum body font: 16pt
+- Touch targets: ≥48dp (Material) / ≥44pt (Cupertino)
+- Contrast: ≥4.5:1 body, ≥3:1 large text (light + dark)
+
+## Semantics
+
+- Every interactive widget has a `Semantics` label
+- Decorative widgets: `ExcludeSemantics`
+- Custom widgets pass through `semanticLabel` to children
+
+## Dynamic type
+
+- UI scales to 200% without clipped CTAs
+- Test at default, 1.5×, 2× accessibility text sizes
+
+## Motion
+
+- Respect `MediaQuery.disableAnimations`
+- Critical paths work without animation
+
+## Color
+
+- Never color-only — pair with icon + label
+
+## Localization
+
+- User-facing strings via `AppLocalizations` / ARB files
+- Keys describe semantics: `journal_entry_save_cta` not `save_button_text`
+- Use placeholders for interpolation — no string concatenation
+- Dates/numbers via `intl`
+
+## Forbidden
+
+- Hardcoded user-facing strings (except legal constants in `core/`)
+- Assuming LTR only — respect `Directionality`

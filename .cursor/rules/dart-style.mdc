@@ -1,0 +1,45 @@
+---
+description: Dart formatting, lints, naming, and analysis
+globs: ["lib/**/*.dart", "test/**/*.dart", "**/analysis_options.yaml"]
+alwaysApply: false
+---
+
+# Dart style & analysis
+
+## Formatting & lints
+
+- `dart format`, line length **100**
+- `flutter_lints` + project rules in `analysis_options.yaml`
+- Enable: `strict-casts`, `strict-inference`, `strict-raw-types`
+- Exclude generated: `**/*.g.dart`, `**/*.freezed.dart`
+- Prefer: `prefer_const_constructors`, `prefer_final_locals`, `avoid_print`, `require_trailing_commas`
+
+## Naming
+
+- Files: `snake_case.dart`
+- Classes: `PascalCase`
+- ViewModels: `<feature>_view_model.dart` → `<Feature>ViewModel`
+- Use cases: `<Verb><Noun>UseCase`
+- Tests: `<unit_name>_test.dart` mirroring source path
+
+## Patterns
+
+- `const` everywhere possible; `final` over `var`
+- Sealed classes for variants (`Failure`, state unions)
+- Records for ad-hoc returns
+- `late` only with explicit reason in a comment
+- No raw `dynamic` without justification
+
+## Forbidden
+
+- `print()` — use `core/logging/` logger
+- Hardcoded API keys or credential URLs
+- Tokens in `SharedPreferences` — use `flutter_secure_storage`
+- Logging user-generated content or PII
+- Comments explaining *what* (only *why* if non-obvious)
+
+## Workflow
+
+1. Run `flutter analyze --fatal-infos` after substantive changes
+2. `dart fix --dry-run` then `dart fix --apply` when safe
+3. Run `dart format --set-exit-if-changed .` before committing

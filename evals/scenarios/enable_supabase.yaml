@@ -1,0 +1,11 @@
+name: enable_supabase
+fixture: evals/fixtures/enable_supabase
+prompt: "Enable Supabase as an optional backend module."
+expect_files:
+  - supabase/README.md
+  - supabase/migrations/00000000000000_template.sql
+  - supabase/tests/rls_template.test.sql
+  - docs/BACKEND.md
+forbidden_imports:
+  - service_role
+  - Supabase.instance.client

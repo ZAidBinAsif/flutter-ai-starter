@@ -1,0 +1,10 @@
+name: feature
+description: Generate a feature-first MVVM slice with repository, ViewModel, screen, and tests.
+version: 0.1.0
+
+vars:
+  name:
+    type: string
+    description: Feature name in snake_case.
+    default: settings
+    prompt: Feature name?

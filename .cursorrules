@@ -1,0 +1,7 @@
+# Flutter AI Starter
+
+Read `AGENTS.md` first. It is the canonical router for project instructions.
+
+Cursor-specific guardrails live in `.cursor/rules/`; task workflows live in `.cursor/skills/`.
+
+Run `dart run tool/verify.dart` before marking code work complete.

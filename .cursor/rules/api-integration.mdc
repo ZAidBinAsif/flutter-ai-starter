@@ -1,0 +1,44 @@
+---
+description: API and backend integration — Supabase, dio, Edge Functions
+globs: ["lib/core/network/**/*.dart", "lib/services/**/*.dart", "lib/features/**/data/**/*.dart", "supabase/**/*"]
+alwaysApply: false
+---
+
+# API & backend integration
+
+## Supabase from client
+
+- All client access through repositories in `lib/features/<feature>/data/repositories/`
+- **Services** in `data/services/` wrap one data source each (Supabase table, REST endpoint, local store) — repositories compose services, not the reverse
+- Use typed query builders — no raw SQL from client
+- Repositories return `Future<Result<T, Failure>>`
+- Map Supabase exceptions in `core/errors/error_mapper.dart` — never expose `PostgrestException` in presentation
+- Inject `SupabaseClient` via `Provider` in `app/dependencies.dart` — not `Supabase.instance.client`
+
+## AI calls (when enabled)
+
+- Never call Gemini, OpenAI, or model SDKs from client
+- Route through backend Edge Function (e.g. `POST /functions/v1/ai-invoke`)
+- Client validates response with freezed models; handle timeout/rate-limit as UI states
+
+## External HTTP (non-Supabase)
+
+- Use `dio`
+- Timeout: 15s; retry 5xx max 2 with backoff; honor 429 `Retry-After`
+- Map all errors to typed `Failure`s
+
+## Edge Functions
+
+- One folder per function under `supabase/functions/<name>/`
+- Verify JWT, validate body (e.g. zod), typed response `{ ok, data } | { ok: false, code, message }`
+- Structured logs without PII; CORS to specific origins; rate limit per user
+- Secrets via env — never inline
+
+## Storage
+
+- Private buckets; signed URLs for downloads
+- Uploads: MIME whitelist, size cap, path sanitization; strip EXIF from photos
+
+## Webhooks
+
+- Verify signature; idempotent handlers; return 200 quickly, queue async work

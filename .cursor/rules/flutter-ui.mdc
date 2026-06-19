@@ -1,0 +1,31 @@
+---
+description: Flutter widget performance, composition, and UI conventions
+globs: ["lib/**/*.dart", "test/**/*_test.dart"]
+alwaysApply: false
+---
+
+# Flutter UI
+
+## Widgets
+
+- Keep widgets small; `const` constructors where possible
+- No business logic in `build` — observe ViewModels via `context.watch` / `Selector` / `Consumer`
+- Stateless by default; `StatefulWidget` only for ephemeral local UI (focus, animations)
+- Min touch target ≥48dp (Material) / ≥44pt (Cupertino); add `Semantics` on interactive widgets
+
+## Performance
+
+- ListView.builder for long lists; cache images appropriately
+- Dispose controllers and subscriptions in `StatefulWidget.dispose`
+- Narrow rebuilds with `Selector` or `Consumer` — avoid watching entire ViewModel when one field changes
+
+## State
+
+- Shared/async app state lives in **ChangeNotifier ViewModels** via `provider` — not `setState`
+- Render loading/error/data explicitly from ViewModel fields or sealed UI state
+- Navigation and snackbars: triggered from ViewModel listeners or callbacks — not from `build`
+
+## Testing
+
+- Widget tests with `ChangeNotifierProvider.value` overrides
+- Test ViewModels in isolation without widget tree when possible
